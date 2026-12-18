@@ -16,6 +16,10 @@ set -euo pipefail
 FW_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$FW_ROOT"
 
+# Offline at the scheduled time? Wait — before DATE is read, so the report is
+# labelled with the day it actually runs.
+bash "$FW_ROOT/scripts/wait_for_network.sh"
+
 # Use LOCAL date (TPE for the user's machine) to match run-workflow.py's
 # `_today_iso()` — otherwise _extras/<UTC-date>.json and HTML <local-date>.html
 # would diverge by 1 calendar day when the job fires at 07:00 TPE (= 23:00 UTC

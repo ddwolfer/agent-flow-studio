@@ -17,6 +17,10 @@ set -euo pipefail
 FW_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$FW_ROOT"
 
+# Offline at the scheduled time? Wait — before DATE is read, so the report is
+# labelled with the day it actually runs.
+bash "$FW_ROOT/scripts/wait_for_network.sh"
+
 # LOCAL date, to match run-workflow.py's _today_iso() — see morning_briefing.sh
 # for the full explanation of why UTC would desync the _extras path.
 DATE="${FINANCE_WORKFLOWS_DATE:-$(date +%F)}"

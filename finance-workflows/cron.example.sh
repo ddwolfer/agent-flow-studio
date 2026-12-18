@@ -6,4 +6,5 @@ set -euo pipefail
 WORKFLOW="${1:?usage: cron.example.sh <workflow-name>}"
 FW_ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$FW_ROOT"
+bash "$FW_ROOT/scripts/wait_for_network.sh"
 "$FW_ROOT/mcp/.venv/bin/python" run-workflow.py "$WORKFLOW"
